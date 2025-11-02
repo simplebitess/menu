@@ -1,42 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simple Bites Menu</title>
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #f4f4f4;
-      font-family: Arial, sans-serif;
-      text-align: center;
-    }
-
-    .menu-container {
-      max-width: 100%;
-      padding: 10px;
-    }
-
-    img {
-      width: 100%;
-      height: auto;
-      max-width: 900px; /* Keeps it nice on large desktops */
-      border-radius: 10px;
-      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
-    }
-
-    @media (max-width: 768px) {
-      img {
-        max-width: 100%;
-        border-radius: 5px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f4ebda;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .back-button {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: transparent;
+            border: 2px solid #809934;
+            color: #809934;
+            padding: 5px 10px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            pointer-events: none;
+        }
+        
+        .back-button.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: all;
+        }
+        
+        .back-button:hover {
+            background-color: #809934;
+            color: #000;
+        }
+        
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 ;
+            align-items: center;
+        }
+        
+        .gallery img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery img:hover {
+            transform: scale(1.02);
+        }
+        
+        /* Add some content height to enable scrolling */
+        .gallery {
+            padding-bottom: 50px;
+        }
+    </style>
 </head>
 <body>
-  <div class="menu-container">
-    <img src="Simple bites menu.jpg" alt="Simple Bites Menu">
-  </div>
+    <!-- Back button - hidden by default -->
+    <button class="back-button" onclick="goBack()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 18l-6-6 6-6"/>
+        </svg>
+        Back
+    </button>
+    
+    <!-- Image Gallery - Single Column -->
+    <div class="gallery">
+        <!-- Replace these with your actual image files -->
+        <img src="menu/Simple bites menu.jpg" alt="Image 1">
+        
+    </div>
+
+    <script>
+        function goBack() {
+            window.history.back();
+        }
+        
+        // Show back button when scrolling down
+        window.addEventListener('scroll', function() {
+            const backButton = document.querySelector('.back-button');
+            if (window.scrollY >= 0) { // Show after scrolling 0px
+                backButton.classList.add('visible');
+             } else {
+                backButton.classList.add('visible');
+            }
+        });
+    </script>
 </body>
 </html>
